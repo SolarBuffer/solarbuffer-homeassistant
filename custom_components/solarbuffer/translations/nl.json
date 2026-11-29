@@ -132,6 +132,7 @@
         "name": "Accustand",
         "state": {
           "auto": "Automatisch",
+          "smart": "Slim laden",
           "manual": "Handmatig",
           "off": "Uit"
         }

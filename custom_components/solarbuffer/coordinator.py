@@ -63,10 +63,14 @@ class SolarBufferCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return next((a for a in self.accessories if a.get("id") == acc_id), None)
 
     @property
-    def has_zendure(self) -> bool:
-        """Accubediening bestaat alleen bij een gekoppelde Zendure."""
+    def has_setpoint_battery(self) -> bool:
+        """Accubediening bestaat bij een accu die een setpoint aanneemt.
+
+        Dat zijn de Zendure en de Indevolt. Bij HomeWizard en Marstek geeft de
+        hub alleen rechten en regelt de accu zelf, en weigert hij deze stand.
+        """
         d = self.data or {}
-        return bool(d.get("battery_enabled")) and d.get("battery_type") == "zendure"
+        return bool(d.get("battery_enabled")) and d.get("battery_type") in ("zendure", "indevolt")
 
     async def async_refresh_soon(self) -> None:
         """Na een schakelactie meteen de echte stand ophalen."""

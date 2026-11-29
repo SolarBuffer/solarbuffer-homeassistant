@@ -1,4 +1,4 @@
-"""Keuzelijst voor de accustand: automatisch, handmatig of uit."""
+"""Keuzelijst voor de accustand: automatisch, slim laden, handmatig of uit."""
 
 from __future__ import annotations
 
@@ -18,9 +18,9 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     coordinator = entry.runtime_data
-    # De hub weigert deze endpoints als er geen Zendure hangt, dus dan maken we
-    # de entiteiten ook niet aan.
-    if not coordinator.has_zendure:
+    # De hub weigert deze endpoints bij een accu zonder setpoint, dus dan maken
+    # we de entiteiten ook niet aan.
+    if not coordinator.has_setpoint_battery:
         return
     async_add_entities(
         [
@@ -31,17 +31,32 @@ async def async_setup_entry(
 
 
 class SolarBufferBatteryModeSelect(SolarBufferEntity, SelectEntity):
-    """Automaat laat SolarBuffer regelen, handmatig volgt jouw setpoint, uit is standby."""
+    """Automaat laat SolarBuffer regelen, slim laden laadt daarbij in goedkope
+    uren van het net, handmatig volgt jouw setpoint, uit is standby."""
 
-    _attr_options = BATTERY_MODES
     _attr_icon = "mdi:home-battery"
 
     def __init__(self, coordinator: SolarBufferCoordinator) -> None:
         super().__init__(coordinator, "battery_mode")
 
     @property
+    def options(self) -> list[str]:
+        """Slim laden alleen als de hub het kent en het contract dynamisch is.
+
+        Een oudere hub stuurt battery_slim_laadt niet mee en weigert de stand.
+        Met een vast tarief weigert de hub hem ook, want dan is er geen goedkoop
+        uur. Staat hij toch al op slim laden, dan hoort die stand in de lijst,
+        anders toont Home Assistant de huidige stand als onbekend.
+        """
+        d = self.coordinator.data or {}
+        slim = (d.get("battery_control_mode") == "smart"
+                or ("battery_slim_laadt" in d and d.get("tarief_vast") is False))
+        return [m for m in BATTERY_MODES if m != "smart" or slim]
+
+    @property
     def current_option(self) -> str | None:
-        return (self.coordinator.data or {}).get("battery_control_mode")
+        stand = (self.coordinator.data or {}).get("battery_control_mode")
+        return stand if stand in self.options else None
 
     async def async_select_option(self, option: str) -> None:
         d = self.coordinator.data or {}

@@ -86,7 +86,10 @@ HUB_SENSOREN: tuple[SolarBufferSensorDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement="ct/kWh",
         waarde=lambda d: d.get("current_price_ct"),
-        aanwezig=lambda d: bool(d.get("dynamic_pricing_enabled")),
+        # De hub haalt de prijs altijd op, ook als starten op een laag tarief
+        # uit staat. Hing de sensor aan dat vinkje, dan verdween hij na een
+        # herstart van Home Assistant en bleef hij als niet beschikbaar staan.
+        aanwezig=lambda d: "current_price_ct" in d,
     ),
     SolarBufferSensorDescription(
         key="battery_soc",

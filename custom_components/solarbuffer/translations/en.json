@@ -132,6 +132,7 @@
         "name": "Battery mode",
         "state": {
           "auto": "Automatic",
+          "smart": "Smart charging",
           "manual": "Manual",
           "off": "Off"
         }

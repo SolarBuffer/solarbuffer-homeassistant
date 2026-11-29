@@ -49,7 +49,7 @@ vakantiestand zijn met een kijkersaccount niet te bedienen.
 | Status | tekst | |
 | Zonnevermogen | W | omvormer gekoppeld |
 | Gas vandaag | m³ | gas ingeschakeld |
-| Stroomprijs | ct/kWh | dynamische tarieven ingeschakeld |
+| Stroomprijs | ct/kWh | altijd |
 | Laadstand accu | % | accu gekoppeld |
 | Accuvermogen | W | accu gekoppeld |
 | Accu geladen vandaag | kWh | accu gekoppeld |
@@ -109,10 +109,10 @@ er niets in gaat, bijvoorbeeld omdat de thermostaat heeft afgeslagen.
 | Vakantiestand | schakelaar | |
 | Aan of uit per SolarBuffer | schakelaar | |
 | Boost | knop, per SolarBuffer | |
-| Accustand: automatisch, handmatig of uit | keuzelijst | Zendure gekoppeld |
-| Accurichting: laden of ontladen | keuzelijst | Zendure gekoppeld |
+| Accustand: automatisch, slim laden, handmatig of uit | keuzelijst | Zendure of Indevolt gekoppeld; slim laden alleen met een dynamisch contract |
+| Accurichting: laden of ontladen | keuzelijst | Zendure of Indevolt gekoppeld |
 | Handmatige stand per SolarBuffer | invulveld | automatische besturing uit |
-| Handmatig accuvermogen | invulveld | Zendure gekoppeld |
+| Handmatig accuvermogen | invulveld | Zendure of Indevolt gekoppeld |
 
 ## Aandachtspunten
 

@@ -26,7 +26,7 @@ async def async_setup_entry(
         for apparaat in coordinator.devices
         if apparaat.get("ip")
     ]
-    if coordinator.has_zendure:
+    if coordinator.has_setpoint_battery:
         entiteiten.append(SolarBufferManualPowerNumber(coordinator))
     async_add_entities(entiteiten)
 

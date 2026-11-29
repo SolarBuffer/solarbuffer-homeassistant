@@ -22,7 +22,9 @@ TOKEN_PATH = "/api/token"
 STATUS_PATH = "/status_json"
 
 # Accustanden zoals de hub ze kent
-BATTERY_MODES = ["auto", "manual", "off"]
+# Slim laden kent niet elke hub; de keuzelijst laat hem alleen zien als de hub
+# hem kent, zie select.py.
+BATTERY_MODES = ["auto", "smart", "manual", "off"]
 BATTERY_DIRECTIONS = ["charge", "discharge"]
 
 # De hub begrenst het handmatige vermogen zelf op zendure_max_power, dus een
